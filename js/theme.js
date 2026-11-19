@@ -7,7 +7,10 @@
   function updateTheme(theme) {
     root.dataset.theme = theme;
     toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171e1e' : '#f6f5f0';
+    // Both media-scoped metas get the chosen colour so a manual toggle overrides the system match.
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+      meta.content = theme === 'dark' ? '#171e1e' : '#f6f5f0';
+    });
   }
   updateTheme(root.dataset.theme || (system.matches ? 'dark' : 'light'));
   toggle.hidden = false;
