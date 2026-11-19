@@ -89,3 +89,4 @@ main.container>section{border-bottom:1px solid var(--line)}
 .language-note{margin:32px 0 0;color:var(--muted);font-size:12px}
 @media(max-width:640px){.language-note{line-height:1.9}}
 h1,h2,h3{text-wrap:balance}a,button,summary{touch-action:manipulation}
+.recognition-venue{font-style:italic}
